@@ -1,7 +1,5 @@
 # Film camera app (working title: GrainCam)
 
-An original Android film-simulation camera app: live film looks in the viewfinder, grain, halation, frames, date stamp, custom film recipes, and video (beta).
-
-Built with Kotlin, Jetpack Compose, CameraX and OpenGL ES. GitHub Actions builds the APK on every push.
+An exact feature ui match of https://play.google.com/store/apps/details?id=com.flare.filmcam
 
 Status: setup in progress.
