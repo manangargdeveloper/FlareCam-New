@@ -237,3 +237,20 @@ scripts/re/run_in_emulator.sh /tmp/flarecam-re/apks com.flare.filmcam /tmp/flare
 
 Pipeline self-test: `analyze_apk.sh` was run end to end on Open Camera (open source, from F-Droid).
 It produced manifest components, permissions, a library list, feature-keyword hits and UI strings in ~17 s.
+
+Emulator self-test (2026-12-09):
+- The AVD booted headless in software emulation in **~14 min**.
+- `run_in_emulator.sh` installed Open Camera, launched it, and captured its splash screen.
+- About a minute later the Android **system server crashed** (`activity` / `window` services gone).
+  This is consistent with the emulated camera HAL plus a 4-core TCG CPU being overloaded.
+
+**Conclusion: this KVM-less container can install apps, launch them and grab screenshots, but
+cannot reliably *run* a camera app.** For real interactive runs of FlareCam or GrainCam, use one of these:
+- a physical phone over `adb`
+- a KVM-capable VM: any cloud VM with nested virtualisation, then run `scripts/cloud/*.sh` there
+- a device farm such as Firebase Test Lab (Robo test gives automatic screenshots of every screen)
+
+Static analysis (jadx) is unaffected and is where the deep feature extraction happens.
+
+Repo hygiene: this repository is currently **public**. Never commit the FlareCam APK, decompiled
+sources, or any secrets/keys here. `.gitignore` already blocks `*.apk/*.apks/*.xapk/*.apkm`.
