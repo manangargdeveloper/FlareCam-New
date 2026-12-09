@@ -1,0 +1,9 @@
+# Reverse-engineering inputs/outputs must never be committed (third-party code/assets)
+*.apk
+*.apks
+*.xapk
+*.apkm
+*.aab
+re-work/
+flarecam-re/
+__pycache__/
